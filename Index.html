@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeSpaces | Commercial Shops for Rent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --primary: #0F766E;       /* Deep Teal */
+            --primary-light: #CCFBF1; /* Soft Mint */
+            --accent: #F97316;        /* Warm Coral/Orange */
+            --text-dark: #0F172A;
+            --text-muted: #475569;
+            --border: #E2E8F0;
+            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white !important;
+            padding: 0.6rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.1s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #115E59;
+            transform: translateY(-1px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.2s;
+        }
+
+        .btn-accent:hover {
+            opacity: 0.9;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #F0FDFA 0%, #FFF7ED 100%);
+            padding: 5rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-content {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 {
+            font-size: 2.75rem;
+            line-height: 1.2;
+            margin-bottom: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Section Layout */
+        section {
+            padding: 4.5rem 1.5rem;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 3.5rem auto;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        /* Pricing / Shop Tiers */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card.featured {
+            border: 2px solid var(--primary);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: -12px;
+            right: 24px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        .shop-type {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .shop-size {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .price {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .price span {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .feature-list li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .check {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* Accessibility & Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-box {
+            background: var(--bg-card);
+            padding: 1.75rem;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .icon-circle {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-box p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* Help & Support Banner */
+        .support-wrapper {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .support-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .support-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .support-badge {
+            background: #FFEDD5;
+            color: var(--accent);
+            font-weight: 700;
+            padding: 0.35rem 0.7rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        /* Direct Contact Info Box */
+        .direct-contact-card {
+            margin-top: 2rem;
+            padding: 1.25rem;
+            background: #F0FDFA;
+            border: 1px solid #CCFBF1;
+            border-radius: 12px;
+        }
+
+        .direct-contact-card h4 {
+            font-size: 0.95rem;
+            color: var(--primary);
+            margin-bottom: 0.65rem;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            font-size: 0.92rem;
+        }
+
+        .contact-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-links a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* Contact Form */
+        .contact-box {
+            background: #F8FAFC;
+            padding: 2rem;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: white;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        #form-status {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: white;
+        }
+
+        .footer-contacts {
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-contacts a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-contacts a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .support-wrapper { grid-template-columns: 1fr; padding: 1.75rem; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">Prime<span>Spaces</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#pricing">Shop Pricing</a></li>
+                    <li><a href="#accessibility">Accessibility</a></li>
+                    <li><a href="#support">Tenant Support</a></li>
+                    <li><a href="#contact" class="btn-primary">Book a Visit</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <span class="badge">Prime High-Footfall Commercial Locations</span>
+            <h1>Launch & Grow Your Business in the Right Retail Space</h1>
+            <p>Transparent monthly rentals, inclusive accessibility, and dedicated setup assistance so you can focus on serving your customers from day one.</p>
+            <a href="#pricing" class="btn-accent">Explore Shop Rents</a>
+        </div>
+    </div>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="section-header">
+            <h2>Transparent Shop Rental Pricing</h2>
+            <p>Flexible lease terms with zero hidden brokerage fees. Choose the space that fits your business scale.</p>
+        </div>
+
+        <div class="pricing-grid">
+            <!-- Tier 1 -->
+            <div class="card">
+                <div>
+                    <div class="shop-type">Starter Kiosk / Boutique</div>
+                    <div class="shop-size">250 – 400 sq. ft. • Ground & Atrium Level</div>
+                    <div class="price">₹22,000 <span>/ month</span></div>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Ideal for cafes, mobile stores & boutiques</li>
+                        <li><span class="check">✓</span> Pre-installed LED lighting & glass facade</li>
+                        <li><span class="check">✓</span> 1 Dedicated signboard slot</li>
+                        <li><span class="check">✓</span> 2-Month refundable security deposit</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="btn-primary" style="text-align:center;" onclick="selectPlan('Starter Kiosk')">Inquire Now</a>
+            </div>
+
+            <!-- Tier 2 -->
+            <div class="card featured">
+                <span class="popular-tag">Most Popular</span>
+                <div>
+                    <div class="shop-type">Standard Retail Store</div>
+                    <div class="shop-size">600 – 900 sq. ft. • Main Corridor Facing</div>
+                    <div class="price">₹48,000 <span>/ month</span></div>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> High visibility from main street entrance</li>
+                        <li><span class="check">✓</span> Dedicated storage & billing counter area</li>
+                        <li><span class="check">✓</span> Heavy-duty 3-phase power connection</li>
+                        <li><span class="check">✓</span> 15 Days rent-free interior fit-out period</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="btn-primary" style="text-align:center;" onclick="selectPlan('Standard Retail Store')">Inquire Now</a>
+            </div>
+
+            <!-- Tier 3 -->
+            <div class="card">
+                <div>
+                    <div class="shop-type">Anchor Flagship Showroom</div>
+                    <div class="shop-size">1,500+ sq. ft. • Corner Double-Height</div>
+                    <div class="price">₹95,000 <span>/ month</span></div>
+                    <ul class="feature-list">
+                        <li><span class="check">✓</span> Dual-side glass frontage for maximum branding</li>
+                        <li><span class="check">✓</span> Private washroom & loading bay access</li>
+                        <li><span class="check">✓</span> Reserved VIP customer parking spots</li>
+                        <li><span class="check">✓</span> 30 Days rent-free interior fit-out period</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="btn-primary" style="text-align:center;" onclick="selectPlan('Anchor Showroom')">Inquire Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessibility & Amenities -->
+    <section id="accessibility">
+        <div class="section-header">
+            <h2>Built for Effortless Accessibility</h2>
+            <p>Designed to make shopping comfortable for every customer and logistics smooth for every shop owner.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-box">
+                <div class="icon-circle">♿</div>
+                <h3>Step-Free & Wheelchair Friendly</h3>
+                <p>Wide corridors, gentle entry ramps, tactile paving, and spacious elevators ensuring 100% inclusive customer access.</p>
+            </div>
+            <div class="feature-box">
+                <div class="icon-circle">🚗</div>
+                <h3>Ample Visitor Parking</h3>
+                <p>Dedicated 2-wheeler and 4-wheeler parking zones right outside the complex with clear directional signage.</p>
+            </div>
+            <div class="feature-box">
+                <div class="icon-circle">🚚</div>
+                <h3>Dedicated Loading Bays</h3>
+                <p>Rear service entrances and freight lifts so restocking your inventory never disturbs storefront shoppers.</p>
+            </div>
+            <div class="feature-box">
+                <div class="icon-circle">🚇</div>
+                <h3>Prime Transit Connectivity</h3>
+                <p>Located 3 minutes from the main bus hub and metro station, driving steady organic footfall all week.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help & Support Provided -->
+    <section id="support">
+        <div class="support-wrapper">
+            <div>
+                <span class="badge">End-to-End Tenant Care</span>
+                <h2 style="font-size: 1.9rem; margin-bottom: 1rem;">How We Help You Succeed</h2>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">We don't just hand over keys—our on-site management team supports your operations every step of the way.</p>
+                
+                <div class="support-list">
+                    <div class="support-item">
+                        <span class="support-badge">01</span>
+                        <div>
+                            <h4>Paperwork & Licensing Assistance</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Fast digital lease agreements plus guidance with local shop act registration and municipal signage approvals.</p>
+                        </div>
+                    </div>
+                    <div class="support-item">
+                        <span class="support-badge">02</span>
+                        <div>
+                            <h4>24/7 Security, Power & Maintenance</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">100% generator power backup, CCTV surveillance, daily common-area housekeeping, and on-call electricians.</p>
+                        </div>
+                    </div>
+                    <div class="support-item">
+                        <span class="support-badge">03</span>
+                        <div>
+                            <h4>Launch & Marketing Promotion</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Free feature on our complex directory boards, social media launch shoutouts, and seasonal festival footfall events.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direct Contact Details -->
+                <div class="direct-contact-card">
+                    <h4>Prefer to Call or Email Directly?</h4>
+                    <div class="contact-links">
+                        <a href="tel:+919068844796">📞 +91 90688 44796</a>
+                        <a href="tel:+919915322237">📞 +91 99153 22237</a>
+                        <a href="mailto:virajyelave@gmail.com">✉️ virajyelave@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Form -->
+            <div class="contact-box" id="contact">
+                <h3 style="margin-bottom: 0.5rem;">Schedule a Free Site Visit</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem;">Leave your details and our leasing manager will cal
